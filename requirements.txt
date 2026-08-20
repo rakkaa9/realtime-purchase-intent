@@ -1,0 +1,5 @@
+# Modules 1-8: data processing and modeling on Python 3.14 / Windows x86-64
+duckdb==1.5.4
+scikit-learn==1.9.0
+pytz==2026.3.post1
+lightgbm==4.7.0

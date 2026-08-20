@@ -1,0 +1,81 @@
+{
+  "generated_at_utc": "2026-08-17T02:38:26.156966+00:00",
+  "status": "PASS",
+  "runtime": {
+    "python": "3.14.6",
+    "duckdb": "1.5.4",
+    "platform": "Windows-11-10.0.22631-SP0"
+  },
+  "settings": {
+    "session_gap_minutes": 15,
+    "session_gap_rule": "same session when gap <= threshold; new session when gap > threshold",
+    "same_timestamp_history_rule": "other events at the same timestamp are not treated as earlier history",
+    "memory_limit": "4GB",
+    "threads": 8
+  },
+  "input": "E:\\realtime-purchase-intent\\data\\raw\\events.csv",
+  "output": "E:\\realtime-purchase-intent\\data\\interim\\events_sessionized.parquet",
+  "output_size_mb": 68.683,
+  "audit": {
+    "summary": {
+      "cleaned_row_count": 2755641,
+      "unique_visitors": 1407580,
+      "unique_items": 235061,
+      "session_count": 1809161,
+      "session_start_rows": 1809585,
+      "session_start_timestamps": 1809161,
+      "trigger_event_count": 2733184,
+      "eligible_prediction_event_count": 2727764,
+      "excluded_after_purchase_count": 5420,
+      "min_timestamp_ms": 1430622004384,
+      "max_timestamp_ms": 1442545187788,
+      "raw_row_count": 2756101,
+      "removed_exact_duplicates": 460
+    },
+    "event_counts": [
+      {
+        "event": "view",
+        "row_count": 2664218
+      },
+      {
+        "event": "addtocart",
+        "row_count": 68966
+      },
+      {
+        "event": "transaction",
+        "row_count": 22457
+      }
+    ],
+    "same_timestamp_checks": {
+      "multi_event_timestamp_groups": 2143,
+      "rows_in_groups": 4769,
+      "mixed_event_timestamp_groups": 12
+    },
+    "session_boundary_checks": {
+      "gaps_exactly_at_boundary": 0,
+      "gaps_above_boundary": 401581,
+      "invalid_starts_at_or_below_boundary": 0,
+      "missing_starts_above_boundary": 0
+    },
+    "eligibility_checks": {
+      "invalid_eligible_after_earlier_purchase": 0
+    },
+    "invariants": {
+      "row_accounting": true,
+      "one_start_per_session": true,
+      "boundary_at_or_below_stays_in_session": true,
+      "boundary_above_starts_new_session": true,
+      "purchase_eligibility_uses_strictly_earlier_time": true,
+      "parquet_rows_match_cleaned_rows": true,
+      "event_id_is_unique_and_contiguous": true
+    },
+    "all_invariants_passed": true,
+    "output_checks": {
+      "parquet_row_count": 2755641,
+      "unique_event_ids": 2755641,
+      "min_event_id": 1,
+      "max_event_id": 2755641
+    }
+  },
+  "elapsed_seconds": 2.263
+}

@@ -1,0 +1,156 @@
+{
+  "generated_at_utc": "2026-08-17T03:00:32.035199+00:00",
+  "status": "PASS",
+  "runtime": {
+    "python": "3.14.6",
+    "duckdb": "1.5.4",
+    "platform": "Windows-11-10.0.22631-SP0"
+  },
+  "settings": {
+    "main_label_window": "15m",
+    "label_windows": [
+      "5m",
+      "15m",
+      "30m",
+      "1h",
+      "2h"
+    ],
+    "label_interval": "(snapshot_time, snapshot_time + horizon]",
+    "observation_end_timestamp_ms": 1442545187788,
+    "memory_limit": "4GB",
+    "threads": 8
+  },
+  "input": "E:\\realtime-purchase-intent\\data\\interim\\events_sessionized.parquet",
+  "input_columns": [
+    "event_id",
+    "timestamp_ms",
+    "event_time_utc",
+    "visitorid",
+    "event",
+    "event_priority",
+    "itemid",
+    "transactionid",
+    "session_number",
+    "session_id",
+    "session_start_timestamp_ms",
+    "session_start_time_utc",
+    "milliseconds_since_session_start",
+    "same_timestamp_event_count",
+    "is_prediction_trigger",
+    "is_prediction_eligible"
+  ],
+  "output": "E:\\realtime-purchase-intent\\data\\processed\\snapshots_labeled.parquet",
+  "output_size_mb": 71.835,
+  "source_checks": {
+    "event_row_count": 2755641,
+    "unique_event_ids": 2755641,
+    "null_event_id": 0,
+    "null_timestamp": 0,
+    "null_visitorid": 0,
+    "null_itemid": 0,
+    "null_session_id": 0,
+    "trigger_count": 2733184,
+    "eligible_count": 2727764,
+    "invalid_trigger_flags": 0,
+    "eligible_non_triggers": 0,
+    "dataset_start_timestamp_ms": 1430622004384,
+    "dataset_end_timestamp_ms": 1442545187788
+  },
+  "audit": {
+    "summary": {
+      "snapshot_count": 2727764,
+      "unique_snapshot_ids": 2727764,
+      "unique_source_event_ids": 2727764,
+      "min_snapshot_id": 1,
+      "max_snapshot_id": 2727764,
+      "view_snapshots": 2659419,
+      "addtocart_snapshots": 68345,
+      "snapshots_with_later_purchase": 59526,
+      "invalid_non_future_purchases": 0
+    },
+    "window_stats": [
+      {
+        "window": "5m",
+        "horizon_ms": 300000,
+        "observed_snapshots": 2727712,
+        "censored_snapshots": 52,
+        "positive_snapshots": 22010,
+        "negative_snapshots": 2705702,
+        "positive_rate": 0.008069033680975118,
+        "invalid_null_when_observed": 0,
+        "invalid_label_when_censored": 0,
+        "invalid_positive_boundary": 0
+      },
+      {
+        "window": "15m",
+        "horizon_ms": 900000,
+        "observed_snapshots": 2727629,
+        "censored_snapshots": 135,
+        "positive_snapshots": 37007,
+        "negative_snapshots": 2690622,
+        "positive_rate": 0.013567460970681863,
+        "invalid_null_when_observed": 0,
+        "invalid_label_when_censored": 0,
+        "invalid_positive_boundary": 0
+      },
+      {
+        "window": "30m",
+        "horizon_ms": 1800000,
+        "observed_snapshots": 2727500,
+        "censored_snapshots": 264,
+        "positive_snapshots": 42711,
+        "negative_snapshots": 2684789,
+        "positive_rate": 0.015659395050412465,
+        "invalid_null_when_observed": 0,
+        "invalid_label_when_censored": 0,
+        "invalid_positive_boundary": 0
+      },
+      {
+        "window": "1h",
+        "horizon_ms": 3600000,
+        "observed_snapshots": 2727248,
+        "censored_snapshots": 516,
+        "positive_snapshots": 46496,
+        "negative_snapshots": 2680752,
+        "positive_rate": 0.0170486879081037,
+        "invalid_null_when_observed": 0,
+        "invalid_label_when_censored": 0,
+        "invalid_positive_boundary": 0
+      },
+      {
+        "window": "2h",
+        "horizon_ms": 7200000,
+        "observed_snapshots": 2726739,
+        "censored_snapshots": 1025,
+        "positive_snapshots": 48745,
+        "negative_snapshots": 2677994,
+        "positive_rate": 0.017876665130032613,
+        "invalid_null_when_observed": 0,
+        "invalid_label_when_censored": 0,
+        "invalid_positive_boundary": 0
+      }
+    ],
+    "same_timestamp_checks": {
+      "snapshots_with_same_timestamp_purchase": 0
+    },
+    "monotonicity_checks": {
+      "non_monotonic_fully_observed_labels": 0
+    },
+    "invariants": {
+      "one_snapshot_per_eligible_source_event": true,
+      "snapshot_id_is_unique_and_contiguous": true,
+      "next_purchase_is_strictly_future": true,
+      "observed_and_censored_labels_are_consistent": true,
+      "labels_are_monotonic_across_windows": true,
+      "parquet_rows_match_snapshots": true
+    },
+    "all_invariants_passed": true,
+    "output_checks": {
+      "parquet_row_count": 2727764,
+      "unique_snapshot_ids": 2727764,
+      "min_snapshot_id": 1,
+      "max_snapshot_id": 2727764
+    }
+  },
+  "elapsed_seconds": 2.319
+}

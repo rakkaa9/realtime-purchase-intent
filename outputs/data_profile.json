@@ -1,0 +1,523 @@
+{
+  "generated_at_utc": "2026-08-14T07:13:03.176345+00:00",
+  "data_directory": "E:\\realtime-purchase-intent\\data\\raw",
+  "runtime": {
+    "python": "3.14.6",
+    "duckdb": "1.5.4",
+    "platform": "Windows-11-10.0.22631-SP0"
+  },
+  "settings": {
+    "memory_limit": "4GB",
+    "threads": 8,
+    "top_n": 15,
+    "temp_directory": "E:\\realtime-purchase-intent\\data\\interim\\duckdb_temp"
+  },
+  "events": {
+    "file": "events.csv",
+    "size_mb": 89.872,
+    "columns": [
+      "timestamp",
+      "visitorid",
+      "event",
+      "itemid",
+      "transactionid"
+    ],
+    "summary": {
+      "row_count": 2756101,
+      "null_timestamp": 0,
+      "null_visitorid": 0,
+      "null_event": 0,
+      "null_itemid": 0,
+      "null_transactionid": 2733644,
+      "invalid_timestamp": 0,
+      "invalid_visitorid": 0,
+      "invalid_itemid": 0,
+      "unique_visitors": 1407580,
+      "unique_items": 235061,
+      "min_timestamp_ms": 1430622004384,
+      "max_timestamp_ms": 1442545187788,
+      "min_time_utc": "2015-05-03T03:00:04.384000+00:00",
+      "max_time_utc": "2015-09-18T02:59:47.788000+00:00"
+    },
+    "event_counts": [
+      {
+        "event": "view",
+        "count": 2664312
+      },
+      {
+        "event": "addtocart",
+        "count": 69332
+      },
+      {
+        "event": "transaction",
+        "count": 22457
+      }
+    ],
+    "transaction_checks": {
+      "transaction_missing_id": 0,
+      "non_transaction_with_id": 0,
+      "unique_transaction_ids": 17672
+    },
+    "duplicate_checks": {
+      "duplicate_rows": 460,
+      "duplicate_groups": 458
+    },
+    "same_timestamp_checks": {
+      "multi_event_groups": 2600,
+      "rows_in_multi_event_groups": 5686,
+      "mixed_event_groups": 12,
+      "transaction_trigger_tie_groups": 0
+    },
+    "time_gap_analysis": {
+      "gap_count": 1348521,
+      "min_gap_ms": 0,
+      "max_gap_ms": 11787451018,
+      "mean_gap_ms": 214231013.12811518,
+      "p50_gap_ms": 136408.0,
+      "p75_gap_ms": 2449789.0,
+      "p90_gap_ms": 263523794.0,
+      "p95_gap_ms": 1190248748.0,
+      "p99_gap_ms": 5160077928.600011,
+      "gap_eq_0": 3086,
+      "gap_0_1m": 455790,
+      "gap_1_5m": 366184,
+      "gap_5_10m": 85613,
+      "gap_10_15m": 36267,
+      "gap_15_30m": 47486,
+      "gap_30_60m": 34961,
+      "gap_1_24h": 130288,
+      "gap_gt_24h": 188846,
+      "sessions_10m": 1845428,
+      "sessions_15m": 1809161,
+      "sessions_30m": 1761675
+    },
+    "top_visitors": [
+      {
+        "visitorid": 1150086,
+        "total_events": 7757,
+        "views": 6479,
+        "addtocarts": 719,
+        "transactions": 559,
+        "unique_items": 3814
+      },
+      {
+        "visitorid": 530559,
+        "total_events": 4328,
+        "views": 3623,
+        "addtocarts": 419,
+        "transactions": 286,
+        "unique_items": 2209
+      },
+      {
+        "visitorid": 152963,
+        "total_events": 3024,
+        "views": 2304,
+        "addtocarts": 371,
+        "transactions": 349,
+        "unique_items": 1622
+      },
+      {
+        "visitorid": 895999,
+        "total_events": 2474,
+        "views": 2368,
+        "addtocarts": 56,
+        "transactions": 50,
+        "unique_items": 1641
+      },
+      {
+        "visitorid": 163561,
+        "total_events": 2410,
+        "views": 2194,
+        "addtocarts": 124,
+        "transactions": 92,
+        "unique_items": 1314
+      },
+      {
+        "visitorid": 371606,
+        "total_events": 2345,
+        "views": 2141,
+        "addtocarts": 110,
+        "transactions": 94,
+        "unique_items": 1399
+      },
+      {
+        "visitorid": 286616,
+        "total_events": 2252,
+        "views": 2057,
+        "addtocarts": 120,
+        "transactions": 75,
+        "unique_items": 1230
+      },
+      {
+        "visitorid": 684514,
+        "total_events": 2246,
+        "views": 1826,
+        "addtocarts": 231,
+        "transactions": 189,
+        "unique_items": 1187
+      },
+      {
+        "visitorid": 892013,
+        "total_events": 2024,
+        "views": 2023,
+        "addtocarts": 1,
+        "transactions": 0,
+        "unique_items": 1738
+      },
+      {
+        "visitorid": 861299,
+        "total_events": 1991,
+        "views": 1573,
+        "addtocarts": 230,
+        "transactions": 188,
+        "unique_items": 1100
+      },
+      {
+        "visitorid": 836635,
+        "total_events": 1934,
+        "views": 1720,
+        "addtocarts": 124,
+        "transactions": 90,
+        "unique_items": 1029
+      },
+      {
+        "visitorid": 76757,
+        "total_events": 1883,
+        "views": 1402,
+        "addtocarts": 296,
+        "transactions": 185,
+        "unique_items": 929
+      },
+      {
+        "visitorid": 638482,
+        "total_events": 1829,
+        "views": 1828,
+        "addtocarts": 1,
+        "transactions": 0,
+        "unique_items": 1133
+      },
+      {
+        "visitorid": 1297062,
+        "total_events": 1822,
+        "views": 1531,
+        "addtocarts": 155,
+        "transactions": 136,
+        "unique_items": 1146
+      },
+      {
+        "visitorid": 316850,
+        "total_events": 1752,
+        "views": 1684,
+        "addtocarts": 48,
+        "transactions": 20,
+        "unique_items": 998
+      }
+    ],
+    "top_items": [
+      {
+        "itemid": 187946,
+        "total_events": 3412,
+        "views": 3410,
+        "addtocarts": 2,
+        "transactions": 0,
+        "unique_visitors": 2912
+      },
+      {
+        "itemid": 461686,
+        "total_events": 2978,
+        "views": 2539,
+        "addtocarts": 306,
+        "transactions": 133,
+        "unique_visitors": 1393
+      },
+      {
+        "itemid": 5411,
+        "total_events": 2334,
+        "views": 2325,
+        "addtocarts": 9,
+        "transactions": 0,
+        "unique_visitors": 2079
+      },
+      {
+        "itemid": 370653,
+        "total_events": 1854,
+        "views": 1854,
+        "addtocarts": 0,
+        "transactions": 0,
+        "unique_visitors": 1577
+      },
+      {
+        "itemid": 219512,
+        "total_events": 1800,
+        "views": 1740,
+        "addtocarts": 48,
+        "transactions": 12,
+        "unique_visitors": 1370
+      },
+      {
+        "itemid": 257040,
+        "total_events": 1647,
+        "views": 1531,
+        "addtocarts": 89,
+        "transactions": 27,
+        "unique_visitors": 986
+      },
+      {
+        "itemid": 298009,
+        "total_events": 1642,
+        "views": 1642,
+        "addtocarts": 0,
+        "transactions": 0,
+        "unique_visitors": 1342
+      },
+      {
+        "itemid": 96924,
+        "total_events": 1633,
+        "views": 1633,
+        "addtocarts": 0,
+        "transactions": 0,
+        "unique_visitors": 1359
+      },
+      {
+        "itemid": 309778,
+        "total_events": 1628,
+        "views": 1565,
+        "addtocarts": 48,
+        "transactions": 15,
+        "unique_visitors": 1055
+      },
+      {
+        "itemid": 384302,
+        "total_events": 1608,
+        "views": 1528,
+        "addtocarts": 65,
+        "transactions": 15,
+        "unique_visitors": 1154
+      },
+      {
+        "itemid": 320130,
+        "total_events": 1507,
+        "views": 1333,
+        "addtocarts": 141,
+        "transactions": 33,
+        "unique_visitors": 886
+      },
+      {
+        "itemid": 7943,
+        "total_events": 1489,
+        "views": 1346,
+        "addtocarts": 97,
+        "transactions": 46,
+        "unique_visitors": 846
+      },
+      {
+        "itemid": 111530,
+        "total_events": 1447,
+        "views": 1397,
+        "addtocarts": 39,
+        "transactions": 11,
+        "unique_visitors": 926
+      },
+      {
+        "itemid": 441668,
+        "total_events": 1433,
+        "views": 1389,
+        "addtocarts": 33,
+        "transactions": 11,
+        "unique_visitors": 1080
+      },
+      {
+        "itemid": 335975,
+        "total_events": 1428,
+        "views": 1428,
+        "addtocarts": 0,
+        "transactions": 0,
+        "unique_visitors": 1154
+      }
+    ],
+    "elapsed_seconds": 1.236
+  },
+  "item_properties": {
+    "files": [
+      {
+        "file": "item_properties_part1.csv",
+        "size_mb": 461.879
+      },
+      {
+        "file": "item_properties_part2.csv",
+        "size_mb": 389.986
+      }
+    ],
+    "columns": [
+      "timestamp",
+      "itemid",
+      "property",
+      "value"
+    ],
+    "file_row_counts": [
+      {
+        "source_file": "item_properties_part1.csv",
+        "row_count": 10999999
+      },
+      {
+        "source_file": "item_properties_part2.csv",
+        "row_count": 9275903
+      }
+    ],
+    "summary": {
+      "row_count": 20275902,
+      "null_timestamp": 0,
+      "null_itemid": 0,
+      "null_property": 0,
+      "null_value": 0,
+      "invalid_timestamp": 0,
+      "invalid_itemid": 0,
+      "unique_items": 417053,
+      "unique_properties": 1104,
+      "min_timestamp_ms": 1431226800000,
+      "max_timestamp_ms": 1442113200000,
+      "min_time_utc": "2015-05-10T03:00:00+00:00",
+      "max_time_utc": "2015-09-13T03:00:00+00:00"
+    },
+    "top_properties": [
+      {
+        "property": "888",
+        "row_count": 3000398,
+        "unique_items": 417053
+      },
+      {
+        "property": "790",
+        "row_count": 1790516,
+        "unique_items": 417053
+      },
+      {
+        "property": "available",
+        "row_count": 1503639,
+        "unique_items": 417053
+      },
+      {
+        "property": "categoryid",
+        "row_count": 788214,
+        "unique_items": 417053
+      },
+      {
+        "property": "6",
+        "row_count": 631471,
+        "unique_items": 409065
+      },
+      {
+        "property": "283",
+        "row_count": 597419,
+        "unique_items": 417053
+      },
+      {
+        "property": "776",
+        "row_count": 574220,
+        "unique_items": 407305
+      },
+      {
+        "property": "678",
+        "row_count": 481966,
+        "unique_items": 417019
+      },
+      {
+        "property": "364",
+        "row_count": 476486,
+        "unique_items": 417053
+      },
+      {
+        "property": "202",
+        "row_count": 448938,
+        "unique_items": 414217
+      },
+      {
+        "property": "839",
+        "row_count": 417239,
+        "unique_items": 396644
+      },
+      {
+        "property": "917",
+        "row_count": 417227,
+        "unique_items": 416171
+      },
+      {
+        "property": "112",
+        "row_count": 417053,
+        "unique_items": 417053
+      },
+      {
+        "property": "159",
+        "row_count": 417053,
+        "unique_items": 417053
+      },
+      {
+        "property": "764",
+        "row_count": 417053,
+        "unique_items": 417053
+      }
+    ],
+    "meaningful_properties": [
+      {
+        "property": "available",
+        "row_count": 1503639,
+        "unique_items": 417053,
+        "items_with_value_changes": 67001
+      },
+      {
+        "property": "categoryid",
+        "row_count": 788214,
+        "unique_items": 417053,
+        "items_with_value_changes": 23352
+      }
+    ],
+    "duplicate_checks": {
+      "duplicate_rows": 0,
+      "duplicate_groups": 0
+    },
+    "conflict_checks": {
+      "conflicting_item_property_timestamps": 0
+    },
+    "event_item_coverage": {
+      "event_items": 235061,
+      "event_items_with_any_property": 185246,
+      "event_items_with_category": 185246,
+      "event_items_with_available": 185246
+    },
+    "elapsed_seconds": 11.846
+  },
+  "category_tree": {
+    "file": "category_tree.csv",
+    "size_mb": 0.014,
+    "columns": [
+      "categoryid",
+      "parentid"
+    ],
+    "row_count": 1669,
+    "unique_categories": 1669,
+    "root_categories": 25,
+    "duplicate_rows": 0,
+    "duplicate_categoryids": 0,
+    "invalid_categoryids": 0,
+    "invalid_parentids": 0,
+    "missing_parent_ids_count": 0,
+    "missing_parent_ids_sample": [],
+    "self_loops": [],
+    "cycles_sample": [],
+    "elapsed_seconds": 0.018
+  },
+  "elapsed_seconds": 14.308,
+  "issues": [
+    {
+      "code": "EVENT_DUPLICATES",
+      "severity": "WARN",
+      "message": "Completely duplicated event rows were found; removal policy is needed in module 2.",
+      "value": {
+        "duplicate_rows": 460,
+        "duplicate_groups": 458
+      }
+    }
+  ],
+  "overall_status": "PASS_WITH_WARNINGS",
+  "blocking_issue_count": 0,
+  "warning_count": 1
+}

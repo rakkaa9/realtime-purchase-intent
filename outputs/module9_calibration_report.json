@@ -1,0 +1,656 @@
+{
+  "generated_at_utc": "2026-08-18T04:19:59.688657+00:00",
+  "status": "PASS",
+  "runtime": {
+    "python": "3.14.6",
+    "duckdb": "1.5.4",
+    "numpy": "2.5.2",
+    "scikit_learn": "1.9.0",
+    "platform": "Windows-11-10.0.22631-SP0"
+  },
+  "settings": {
+    "candidate_methods": [
+      "identity",
+      "platt",
+      "isotonic"
+    ],
+    "fit_fraction": 0.5,
+    "purge_horizon_ms": 900000,
+    "probability_clip_epsilon": 1e-12,
+    "minimum_log_loss_improvement": 0.0001,
+    "maximum_roc_auc_drop": 0.002,
+    "maximum_average_precision_drop": 0.005,
+    "selection_metric": "selection-period log loss after all gates pass",
+    "class_weight": null,
+    "random_seed": 42,
+    "memory_limit": "2GB",
+    "threads": 8
+  },
+  "inputs": {
+    "calibration_raw_predictions": "E:\\realtime-purchase-intent\\data\\processed\\calibration_raw_predictions.parquet",
+    "tree_model": "E:\\realtime-purchase-intent\\models\\lightgbm_raw.txt",
+    "tree_model_sha256": "7084819c2d8b18523aa15edec2351de92631d80594b0c3516d7694abf570afa3",
+    "module8_report": "E:\\realtime-purchase-intent\\outputs\\module8_tree_report.json"
+  },
+  "outputs": {
+    "calibrator": "E:\\realtime-purchase-intent\\models\\probability_calibrator.joblib",
+    "method_selection_predictions": "E:\\realtime-purchase-intent\\data\\processed\\calibration_method_predictions.parquet",
+    "calibrator_size_mb": 0.000443
+  },
+  "input_checks": {
+    "rows": 204411,
+    "unique_snapshot_ids": 204411,
+    "null_snapshot_ids": 0,
+    "null_timestamps": 0,
+    "invalid_split_names": 0,
+    "invalid_targets": 0,
+    "invalid_probabilities": 0,
+    "positives": 2876,
+    "negatives": 201535,
+    "start_timestamp_ms": 1439517004589,
+    "end_timestamp_ms": 1440540693911
+  },
+  "module8_model_reference": {
+    "selected_candidate": "conservative_31_leaves",
+    "selected_best_iteration": 143,
+    "candidate_accepted": true,
+    "test_predictions_generated": false
+  },
+  "calibration_time_split": {
+    "fit_fraction": 0.5,
+    "selection_start_timestamp_ms": 1440023391794,
+    "selection_start_time_utc": "2015-08-19T22:29:51.794000+00:00",
+    "purge_start_timestamp_ms": 1440022491794,
+    "purge_start_time_utc": "2015-08-19T22:14:51.794000+00:00",
+    "purge_horizon_ms": 900000,
+    "statistics": [
+      {
+        "stage": "fit",
+        "rows": 101938,
+        "positives": 1494,
+        "negatives": 100444,
+        "positive_rate": 0.014655967352704585,
+        "start_timestamp_ms": 1439517004589,
+        "end_timestamp_ms": 1440022484320
+      },
+      {
+        "stage": "purged",
+        "rows": 267,
+        "positives": 6,
+        "negatives": 261,
+        "positive_rate": 0.02247191011235955,
+        "start_timestamp_ms": 1440022493822,
+        "end_timestamp_ms": 1440023390779
+      },
+      {
+        "stage": "selection",
+        "rows": 102206,
+        "positives": 1376,
+        "negatives": 100830,
+        "positive_rate": 0.01346300608574839,
+        "start_timestamp_ms": 1440023391794,
+        "end_timestamp_ms": 1440540693911
+      }
+    ],
+    "violations": {
+      "fit_target_windows_touching_selection": 0,
+      "selection_rows_before_boundary": 0
+    },
+    "invariants": {
+      "all_rows_are_fit_selection_or_purged": true,
+      "fit_has_both_classes": true,
+      "selection_has_both_classes": true,
+      "fit_target_windows_end_before_selection": true,
+      "selection_timestamps_follow_boundary": true
+    },
+    "all_invariants_passed": true
+  },
+  "method_results": [
+    {
+      "method": "identity",
+      "fit_parameters": {
+        "parameters": 0,
+        "description": "raw LightGBM probability"
+      },
+      "selection_metrics": {
+        "rows": 102206,
+        "positives": 1376,
+        "prevalence": 0.01346300608574839,
+        "mean_predicted_probability": 0.013038758650568966,
+        "roc_auc": 0.9248749370054132,
+        "average_precision": 0.3385005744045783,
+        "log_loss": 0.04485056482280223,
+        "brier_score": 0.01056664428846912,
+        "expected_calibration_error_10_equal_frequency_bins": 0.0006271270414021476,
+        "top_fraction_metrics": {
+          "top_1pct": {
+            "selected_rows": 1023,
+            "selected_positives": 412,
+            "precision": 0.4027370478983382,
+            "recall": 0.29941860465116277,
+            "lift": 29.914347905158106
+          },
+          "top_5pct": {
+            "selected_rows": 5111,
+            "selected_positives": 938,
+            "precision": 0.18352572882019175,
+            "recall": 0.6816860465116279,
+            "lift": 13.631853662642818
+          },
+          "top_10pct": {
+            "selected_rows": 10221,
+            "selected_positives": 1073,
+            "precision": 0.10497994325408473,
+            "recall": 0.779796511627907,
+            "lift": 7.797659942025424
+          }
+        },
+        "calibration_bins": [
+          {
+            "bin": 1,
+            "count": 10221,
+            "min_probability": 9.43792375246416e-05,
+            "max_probability": 0.00019185342621364136,
+            "mean_probability": 0.00016612507535890047,
+            "observed_rate": 0.0
+          },
+          {
+            "bin": 2,
+            "count": 10220,
+            "min_probability": 0.00019187397203285306,
+            "max_probability": 0.00026894776411004624,
+            "mean_probability": 0.00022328340301100094,
+            "observed_rate": 0.0
+          },
+          {
+            "bin": 3,
+            "count": 10221,
+            "min_probability": 0.0002689507511377998,
+            "max_probability": 0.0009270672396585883,
+            "mean_probability": 0.00047782074299882376,
+            "observed_rate": 0.000587026709715292
+          },
+          {
+            "bin": 4,
+            "count": 10220,
+            "min_probability": 0.0009271725328217443,
+            "max_probability": 0.0015092611712934168,
+            "mean_probability": 0.001231681639819362,
+            "observed_rate": 0.0009784735812133072
+          },
+          {
+            "bin": 5,
+            "count": 10221,
+            "min_probability": 0.0015092932426601163,
+            "max_probability": 0.0023910370260553497,
+            "mean_probability": 0.0019146919184819607,
+            "observed_rate": 0.0017610801291458762
+          },
+          {
+            "bin": 6,
+            "count": 10221,
+            "min_probability": 0.0023910976279429485,
+            "max_probability": 0.003469170000871387,
+            "mean_probability": 0.0029211704077283206,
+            "observed_rate": 0.004011349183054496
+          },
+          {
+            "bin": 7,
+            "count": 10220,
+            "min_probability": 0.003469318892063,
+            "max_probability": 0.004996805450315424,
+            "mean_probability": 0.004175882844068429,
+            "observed_rate": 0.00401174168297456
+          },
+          {
+            "bin": 8,
+            "count": 10220,
+            "min_probability": 0.004996919547314917,
+            "max_probability": 0.008016663225105162,
+            "mean_probability": 0.006316287731765817,
+            "observed_rate": 0.0062622309197651665
+          },
+          {
+            "bin": 9,
+            "count": 10221,
+            "min_probability": 0.008016715987382649,
+            "max_probability": 0.01839973687907276,
+            "mean_probability": 0.011930255415019539,
+            "observed_rate": 0.012034047549163486
+          },
+          {
+            "bin": 10,
+            "count": 10221,
+            "min_probability": 0.01840196072482046,
+            "max_probability": 0.8575138711200627,
+            "mean_probability": 0.10102645347566334,
+            "observed_rate": 0.10497994325408473
+          }
+        ]
+      },
+      "quality_gates": {
+        "reference_method": true,
+        "probabilities_are_monotonic": true
+      },
+      "all_quality_gates_passed": true
+    },
+    {
+      "method": "platt",
+      "fit_parameters": {
+        "parameters": 2,
+        "coefficient": 1.0110780668537758,
+        "intercept": 0.09617053866485936,
+        "input": "logit(raw_probability)"
+      },
+      "selection_metrics": {
+        "rows": 102206,
+        "positives": 1376,
+        "prevalence": 0.01346300608574839,
+        "mean_predicted_probability": 0.013719252348611058,
+        "roc_auc": 0.9248749370054132,
+        "average_precision": 0.3385005744045783,
+        "log_loss": 0.04484639160876897,
+        "brier_score": 0.010572942289525432,
+        "expected_calibration_error_10_equal_frequency_bins": 0.0004762253942483836,
+        "top_fraction_metrics": {
+          "top_1pct": {
+            "selected_rows": 1023,
+            "selected_positives": 412,
+            "precision": 0.4027370478983382,
+            "recall": 0.29941860465116277,
+            "lift": 29.914347905158106
+          },
+          "top_5pct": {
+            "selected_rows": 5111,
+            "selected_positives": 938,
+            "precision": 0.18352572882019175,
+            "recall": 0.6816860465116279,
+            "lift": 13.631853662642818
+          },
+          "top_10pct": {
+            "selected_rows": 10221,
+            "selected_positives": 1073,
+            "precision": 0.10497994325408473,
+            "recall": 0.779796511627907,
+            "lift": 7.797659942025424
+          }
+        },
+        "calibration_bins": [
+          {
+            "bin": 1,
+            "count": 10221,
+            "min_probability": 9.37676281767076e-05,
+            "max_probability": 0.00019211407846007745,
+            "mean_probability": 0.0001660970634242342,
+            "observed_rate": 0.0
+          },
+          {
+            "bin": 2,
+            "count": 10220,
+            "min_probability": 0.00019213488011695883,
+            "max_probability": 0.00027032274692747823,
+            "mean_probability": 0.0002239746678202594,
+            "observed_rate": 0.0
+          },
+          {
+            "bin": 3,
+            "count": 10221,
+            "min_probability": 0.00027032578248194927,
+            "max_probability": 0.0009446606793325474,
+            "mean_probability": 0.00048380761269189423,
+            "observed_rate": 0.000587026709715292
+          },
+          {
+            "bin": 4,
+            "count": 10220,
+            "min_probability": 0.0009447691574376904,
+            "max_probability": 0.0015462086299844547,
+            "mean_probability": 0.0012591164314507068,
+            "observed_rate": 0.0009784735812133072
+          },
+          {
+            "bin": 5,
+            "count": 10221,
+            "min_probability": 0.0015462418492350448,
+            "max_probability": 0.0024620283568565333,
+            "mean_probability": 0.0019669152868904342,
+            "observed_rate": 0.0017610801291458762
+          },
+          {
+            "bin": 6,
+            "count": 10221,
+            "min_probability": 0.0024620914448542784,
+            "max_probability": 0.0035868054538313204,
+            "mean_probability": 0.0030147156676912285,
+            "observed_rate": 0.004011349183054496
+          },
+          {
+            "bin": 7,
+            "count": 10220,
+            "min_probability": 0.0035869610807668065,
+            "max_probability": 0.005186876020912918,
+            "mean_probability": 0.004326508597758277,
+            "observed_rate": 0.00401174168297456
+          },
+          {
+            "bin": 8,
+            "count": 10220,
+            "min_probability": 0.0051869957471749,
+            "max_probability": 0.008364246053010952,
+            "mean_probability": 0.0065738809369076355,
+            "observed_rate": 0.0062622309197651665
+          },
+          {
+            "bin": 9,
+            "count": 10221,
+            "min_probability": 0.00836430169327705,
+            "max_probability": 0.01936499931563343,
+            "mean_probability": 0.012503707358217538,
+            "observed_rate": 0.012034047549163486
+          },
+          {
+            "bin": 10,
+            "count": 10221,
+            "min_probability": 0.01936736342835412,
+            "max_probability": 0.8711141699783069,
+            "mean_probability": 0.10666964239052966,
+            "observed_rate": 0.10497994325408473
+          }
+        ]
+      },
+      "quality_gates": {
+        "log_loss_improves_by_at_least_0_0001": false,
+        "brier_score_improves": false,
+        "ece_improves": true,
+        "mean_probability_bias_improves": true,
+        "roc_auc_drop_within_limit": true,
+        "average_precision_drop_within_limit": true,
+        "probabilities_are_monotonic": true
+      },
+      "all_quality_gates_passed": false
+    },
+    {
+      "method": "isotonic",
+      "fit_parameters": {
+        "parameters": 122,
+        "threshold_count": 122,
+        "minimum_output": 0.0,
+        "maximum_output": 1.0
+      },
+      "selection_metrics": {
+        "rows": 102206,
+        "positives": 1376,
+        "prevalence": 0.01346300608574839,
+        "mean_predicted_probability": 0.013781481724452923,
+        "roc_auc": 0.9241611593252747,
+        "average_precision": 0.32540908548314873,
+        "log_loss": 0.04687429718700304,
+        "brier_score": 0.010593987004678769,
+        "expected_calibration_error_10_equal_frequency_bins": 0.0005406443866023167,
+        "top_fraction_metrics": {
+          "top_1pct": {
+            "selected_rows": 1023,
+            "selected_positives": 414,
+            "precision": 0.4046920821114369,
+            "recall": 0.3008720930232558,
+            "lift": 30.059563186251108
+          },
+          "top_5pct": {
+            "selected_rows": 5111,
+            "selected_positives": 938,
+            "precision": 0.18352572882019175,
+            "recall": 0.6816860465116279,
+            "lift": 13.631853662642818
+          },
+          "top_10pct": {
+            "selected_rows": 10221,
+            "selected_positives": 1064,
+            "precision": 0.10409940318951179,
+            "recall": 0.7732558139534884,
+            "lift": 7.732255524990728
+          }
+        },
+        "calibration_bins": [
+          {
+            "bin": 1,
+            "count": 34064,
+            "min_probability": 0.0,
+            "max_probability": 0.0008199671619815196,
+            "mean_probability": 5.750805775151004e-05,
+            "observed_rate": 0.00029356505401596995
+          },
+          {
+            "bin": 2,
+            "count": 13694,
+            "min_probability": 0.0008260196179659267,
+            "max_probability": 0.0019478938397857316,
+            "mean_probability": 0.0011463404737722944,
+            "observed_rate": 0.0012414195998247408
+          },
+          {
+            "bin": 3,
+            "count": 11869,
+            "min_probability": 0.0021851410409217324,
+            "max_probability": 0.0034965034965034965,
+            "mean_probability": 0.0028637264764592003,
+            "observed_rate": 0.003033111466846407
+          },
+          {
+            "bin": 4,
+            "count": 11331,
+            "min_probability": 0.003814713896457765,
+            "max_probability": 0.005301524188204109,
+            "mean_probability": 0.004823141599930606,
+            "observed_rate": 0.004412673197422999
+          },
+          {
+            "bin": 5,
+            "count": 10435,
+            "min_probability": 0.005731441048034935,
+            "max_probability": 0.007680722891566265,
+            "mean_probability": 0.006999387182117221,
+            "observed_rate": 0.006229036895064686
+          },
+          {
+            "bin": 6,
+            "count": 9321,
+            "min_probability": 0.008225616921269096,
+            "max_probability": 0.019988735521046106,
+            "mean_probability": 0.013123970351424605,
+            "observed_rate": 0.011908593498551657
+          },
+          {
+            "bin": 7,
+            "count": 11492,
+            "min_probability": 0.020494104435710276,
+            "max_probability": 1.0,
+            "mean_probability": 0.09631791335654544,
+            "observed_rate": 0.0945875391576749
+          }
+        ]
+      },
+      "quality_gates": {
+        "log_loss_improves_by_at_least_0_0001": false,
+        "brier_score_improves": false,
+        "ece_improves": true,
+        "mean_probability_bias_improves": true,
+        "roc_auc_drop_within_limit": true,
+        "average_precision_drop_within_limit": false,
+        "probabilities_are_monotonic": true
+      },
+      "all_quality_gates_passed": false
+    }
+  ],
+  "selection": {
+    "selected_method": "identity",
+    "selection_reason": "no calibrator produced material probability improvement without violating a gate; retain raw LightGBM probability",
+    "selected_selection_metrics": {
+      "rows": 102206,
+      "positives": 1376,
+      "prevalence": 0.01346300608574839,
+      "mean_predicted_probability": 0.013038758650568966,
+      "roc_auc": 0.9248749370054132,
+      "average_precision": 0.3385005744045783,
+      "log_loss": 0.04485056482280223,
+      "brier_score": 0.01056664428846912,
+      "expected_calibration_error_10_equal_frequency_bins": 0.0006271270414021476,
+      "top_fraction_metrics": {
+        "top_1pct": {
+          "selected_rows": 1023,
+          "selected_positives": 412,
+          "precision": 0.4027370478983382,
+          "recall": 0.29941860465116277,
+          "lift": 29.914347905158106
+        },
+        "top_5pct": {
+          "selected_rows": 5111,
+          "selected_positives": 938,
+          "precision": 0.18352572882019175,
+          "recall": 0.6816860465116279,
+          "lift": 13.631853662642818
+        },
+        "top_10pct": {
+          "selected_rows": 10221,
+          "selected_positives": 1073,
+          "precision": 0.10497994325408473,
+          "recall": 0.779796511627907,
+          "lift": 7.797659942025424
+        }
+      },
+      "calibration_bins": [
+        {
+          "bin": 1,
+          "count": 10221,
+          "min_probability": 9.43792375246416e-05,
+          "max_probability": 0.00019185342621364136,
+          "mean_probability": 0.00016612507535890047,
+          "observed_rate": 0.0
+        },
+        {
+          "bin": 2,
+          "count": 10220,
+          "min_probability": 0.00019187397203285306,
+          "max_probability": 0.00026894776411004624,
+          "mean_probability": 0.00022328340301100094,
+          "observed_rate": 0.0
+        },
+        {
+          "bin": 3,
+          "count": 10221,
+          "min_probability": 0.0002689507511377998,
+          "max_probability": 0.0009270672396585883,
+          "mean_probability": 0.00047782074299882376,
+          "observed_rate": 0.000587026709715292
+        },
+        {
+          "bin": 4,
+          "count": 10220,
+          "min_probability": 0.0009271725328217443,
+          "max_probability": 0.0015092611712934168,
+          "mean_probability": 0.001231681639819362,
+          "observed_rate": 0.0009784735812133072
+        },
+        {
+          "bin": 5,
+          "count": 10221,
+          "min_probability": 0.0015092932426601163,
+          "max_probability": 0.0023910370260553497,
+          "mean_probability": 0.0019146919184819607,
+          "observed_rate": 0.0017610801291458762
+        },
+        {
+          "bin": 6,
+          "count": 10221,
+          "min_probability": 0.0023910976279429485,
+          "max_probability": 0.003469170000871387,
+          "mean_probability": 0.0029211704077283206,
+          "observed_rate": 0.004011349183054496
+        },
+        {
+          "bin": 7,
+          "count": 10220,
+          "min_probability": 0.003469318892063,
+          "max_probability": 0.004996805450315424,
+          "mean_probability": 0.004175882844068429,
+          "observed_rate": 0.00401174168297456
+        },
+        {
+          "bin": 8,
+          "count": 10220,
+          "min_probability": 0.004996919547314917,
+          "max_probability": 0.008016663225105162,
+          "mean_probability": 0.006316287731765817,
+          "observed_rate": 0.0062622309197651665
+        },
+        {
+          "bin": 9,
+          "count": 10221,
+          "min_probability": 0.008016715987382649,
+          "max_probability": 0.01839973687907276,
+          "mean_probability": 0.011930255415019539,
+          "observed_rate": 0.012034047549163486
+        },
+        {
+          "bin": 10,
+          "count": 10221,
+          "min_probability": 0.01840196072482046,
+          "max_probability": 0.8575138711200627,
+          "mean_probability": 0.10102645347566334,
+          "observed_rate": 0.10497994325408473
+        }
+      ]
+    },
+    "selected_quality_gates": {
+      "reference_method": true,
+      "probabilities_are_monotonic": true
+    },
+    "selected_method_is_identity": true
+  },
+  "final_refit": {
+    "rows": 204411,
+    "positives": 2876,
+    "start_timestamp_ms": 1439517004589,
+    "end_timestamp_ms": 1440540693911,
+    "method": "identity",
+    "parameters": {
+      "parameters": 0,
+      "description": "raw LightGBM probability"
+    },
+    "in_sample_metrics_reported": false,
+    "reason": "the final calibrator is fit on all calibration rows; its honest evaluation is reserved for the untouched test period"
+  },
+  "prediction_output_checks": {
+    "rows": 102206,
+    "unique_snapshot_ids": 102206,
+    "invalid_stage_or_method": 0,
+    "invalid_selected_probabilities": 0,
+    "columns": [
+      "snapshot_id",
+      "timestamp_ms",
+      "calibration_stage",
+      "target_purchase_15m",
+      "raw_probability",
+      "identity_probability",
+      "platt_probability",
+      "isotonic_probability",
+      "selected_method",
+      "selected_probability"
+    ]
+  },
+  "test_policy": {
+    "test_predictions_generated": false,
+    "reason": "reserve test for one final raw-versus-calibrated evaluation after the calibration method is fixed"
+  },
+  "invariants": {
+    "module8_inputs_passed": true,
+    "calibration_time_split_passed": true,
+    "methods_fit_without_test_data": true,
+    "selection_predictions_cover_selection_period": true,
+    "selected_probabilities_are_finite_and_bounded": true,
+    "final_calibrator_refit_on_full_calibration_only": true,
+    "saved_calibrator_exists": true,
+    "test_predictions_not_generated": true
+  },
+  "all_invariants_passed": true,
+  "elapsed_seconds": 1176.442
+}

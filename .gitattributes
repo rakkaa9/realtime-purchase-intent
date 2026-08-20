@@ -1,0 +1,16 @@
+* text=auto
+
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.txt text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.gitkeep text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+# Preserve exact bytes for artifacts whose hashes or binary contents matter.
+models/lightgbm_raw.txt -text
+models/probability_calibrator.joblib -text
+reports/figures/*.png -text
